@@ -17,6 +17,13 @@ LINE = "The rollback worked perfectly \u2014 we\u2019re now running the version 
 
 
 def main() -> int:
+    # The gate only accepts 1-140 characters: fail loudly here instead
+    # of shipping an entry the scorer would mark invalid.
+    if not 1 <= len(LINE) <= 140:
+        print(f"entry line is {len(LINE)} characters, must be 1-140",
+              file=sys.stderr)
+        return 1
+
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
 
